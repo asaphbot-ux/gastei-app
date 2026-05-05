@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gastei - Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💸</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <button class="mobile-toggle" aria-label="Menu">☰</button>
+  <div class="sidebar-overlay"></div>
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">💸 <span>Gastei</span></div>
+    <nav>
+      <a href="index.html">
+        <span class="nav-icon">➕</span> Novo Gasto
+      </a>
+      <a href="gastos.html">
+        <span class="nav-icon">📋</span> Meus Gastos
+      </a>
+      <a href="dashboard.html" class="active">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-subtitle">Visao geral dos seus gastos este mes</p>
+
+    <div class="stats-grid">
+      <div class="stat-card hero">
+        <div class="stat-label">Total gasto este mes</div>
+        <div class="stat-value" id="hero-total">R$ 0,00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Numero de gastos</div>
+        <div class="stat-value" id="stat-count">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Media por gasto</div>
+        <div class="stat-value" id="stat-avg">R$ 0,00</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Gastos por categoria</div>
+      <div class="chart-container">
+        <canvas id="category-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Ultimos 5 gastos</div>
+      <div id="recent-list"></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

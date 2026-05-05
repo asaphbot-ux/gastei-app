@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gastei - Meus Gastos</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💸</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button class="mobile-toggle" aria-label="Menu">☰</button>
+  <div class="sidebar-overlay"></div>
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">💸 <span>Gastei</span></div>
+    <nav>
+      <a href="index.html">
+        <span class="nav-icon">➕</span> Novo Gasto
+      </a>
+      <a href="gastos.html" class="active">
+        <span class="nav-icon">📋</span> Meus Gastos
+      </a>
+      <a href="dashboard.html">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <h1 class="page-title">Meus Gastos</h1>
+    <p class="page-subtitle">Veja e gerencie todas as suas despesas</p>
+
+    <div class="actions-bar">
+      <button class="btn btn-secondary btn-sm" id="export-btn">📥 Exportar CSV</button>
+    </div>
+
+    <div class="card">
+      <div class="filters">
+        <input type="text" id="filter-search" placeholder="Buscar por descricao...">
+        <select id="filter-category">
+          <option value="">Todas categorias</option>
+          <option value="Alimentação">Alimentação</option>
+          <option value="Transporte">Transporte</option>
+          <option value="Saúde">Saúde</option>
+          <option value="Moradia">Moradia</option>
+          <option value="Lazer">Lazer</option>
+          <option value="Educação">Educação</option>
+          <option value="Compras">Compras</option>
+          <option value="Outros">Outros</option>
+        </select>
+      </div>
+
+      <div id="expenses-list"></div>
+
+      <div class="total-bar">
+        <span class="total-label">Total</span>
+        <span class="total-value" id="total-value">R$ 0,00</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

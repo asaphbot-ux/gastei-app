@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gastei - Novo Gasto</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💸</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button class="mobile-toggle" aria-label="Menu">☰</button>
+  <div class="sidebar-overlay"></div>
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">💸 <span>Gastei</span></div>
+    <nav>
+      <a href="index.html" class="active">
+        <span class="nav-icon">➕</span> Novo Gasto
+      </a>
+      <a href="gastos.html">
+        <span class="nav-icon">📋</span> Meus Gastos
+      </a>
+      <a href="dashboard.html">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <h1 class="page-title">Novo Gasto</h1>
+    <p class="page-subtitle">Registre uma despesa rapidamente</p>
+
+    <form id="expense-form">
+      <div class="card">
+        <div class="card-title">Como voce quer registrar?</div>
+
+        <div class="input-tabs">
+          <button type="button" class="input-tab active" data-mode="file">📎 Comprovante</button>
+          <button type="button" class="input-tab" data-mode="text">✏️ Texto</button>
+        </div>
+
+        <div id="mode-file" class="input-mode active">
+          <div class="dropzone">
+            <div class="dropzone-icon">📄</div>
+            <div class="dropzone-text">
+              Arraste um comprovante, extrato ou print<br>
+              ou <strong>clique para selecionar</strong>
+            </div>
+            <input type="file" id="file-input" accept="image/png,image/jpeg,application/pdf">
+          </div>
+          <div class="file-preview" id="file-preview">
+            <img id="preview-img" src="" alt="Preview">
+            <div class="file-info">
+              <div class="file-name" id="file-name"></div>
+              <div class="file-size" id="file-size"></div>
+            </div>
+            <button type="button" class="file-remove" id="file-remove" title="Remover">✕</button>
+          </div>
+        </div>
+
+        <div id="mode-text" class="input-mode">
+          <div class="form-group">
+            <label for="expense-text">Descricao do gasto</label>
+            <textarea id="expense-text" placeholder="Descreva o gasto... ex: Almoco no restaurante R$45,00" rows="3"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Detalhes</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="expense-valor">Valor</label>
+            <div class="valor-input-wrapper">
+              <span class="prefix">R$</span>
+              <input type="number" id="expense-valor" step="0.01" min="0.01" placeholder="0,00" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="expense-category">Tipo de gasto</label>
+            <select id="expense-category" required>
+              <option value="Alimentação">Alimentação</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Saúde">Saúde</option>
+              <option value="Moradia">Moradia</option>
+              <option value="Lazer">Lazer</option>
+              <option value="Educação">Educação</option>
+              <option value="Compras">Compras</option>
+              <option value="Outros">Outros</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="expense-date">Data</label>
+            <input type="date" id="expense-date" required>
+          </div>
+          <div class="form-group">
+            <label for="expense-notes">Notas (opcional)</label>
+            <input type="text" id="expense-notes" placeholder="Alguma observacao...">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">💰 Salvar gasto</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
